@@ -1887,6 +1887,7 @@
               Presupuesto: data.presupuesto,
               Descripción: data.descripcion,
               _honey: honeypot,
+              _url: window.location.href,
               _replyto: data.correo,
               _subject: `Cotización TGB Tech Studio: ${data.solucion} - ${data.nombre}`,
               _template: 'table'
@@ -1894,6 +1895,10 @@
           });
 
           const result = await response.json();
+          if (result.message && /activat/i.test(result.message)) {
+            showFeedback('ℹ Activación pendiente: FormSubmit envió un enlace de confirmación a Oliverborda04@outlook.com. Ábrelo una vez para activar el envío automático.');
+            return;
+          }
           if (!response.ok || result.success === 'false' || result.success === false) {
             throw new Error(result.message || 'No se pudo enviar el correo');
           }
@@ -1902,7 +1907,8 @@
           showFeedback('✓ ¡Solicitud enviada con éxito! Te contactaremos muy pronto.');
           quoteForm.reset();
         } catch (err) {
-          showFeedback('⚠ No pudimos enviar el correo automático en este momento. Abriendo tu cliente de correo como respaldo…', true);
+          console.warn('FormSubmit error:', err);
+          showFeedback(`⚠ No pudimos enviar el correo automático (${err.message || 'error de red'}). Abriendo tu cliente de correo como respaldo…`, true);
           const subject = `Cotización TGB Tech Studio: ${data.solucion} - ${data.nombre}`;
           const body = [
             `Hola Oliver Borda (TGB Tech Studio),`,
