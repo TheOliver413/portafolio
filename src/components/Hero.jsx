@@ -1,6 +1,87 @@
-import { ArrowRight, FolderKanban, Check, Zap, Users } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import {
+  ArrowRight,
+  Layers,
+  Code2,
+  Smartphone,
+  Zap,
+  Palette,
+  Check,
+  Users,
+  Sparkles,
+} from 'lucide-react';
+
+const HERO_PILLARS = [
+  {
+    id: 'web',
+    label: 'Web & SaaS',
+    file: 'tgb_web_platform.tsx',
+    badge: '60 FPS UI',
+    title: 'Landing Pages & Sistemas Web a Medida',
+    stack: 'React • Angular • Spring Boot • SQL',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Dashboard corporativo y sistema web desarrollado por TGB Tech Studio',
+    icon: Code2,
+    tagA: 'Carga < 1s',
+    tagB: 'Código 100% Tuyo',
+  },
+  {
+    id: 'mobile',
+    label: 'Apps Móviles',
+    file: 'tgb_mobile_app.tsx',
+    badge: 'iOS & Android',
+    title: 'Apps Multiplataforma en React Native',
+    stack: 'React Native • Expo • Push • Modo Offline',
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Aplicación móvil para iOS y Android con interfaz moderna',
+    icon: Smartphone,
+    tagA: 'App Store',
+    tagB: 'Google Play',
+  },
+  {
+    id: 'automation',
+    label: 'Automatización',
+    file: 'tgb_workflows.flow',
+    badge: '24/7 Bots',
+    title: 'Flujos Automáticos, Webhooks & Bots',
+    stack: 'n8n • Python • WhatsApp API • CRM',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Automatización de procesos empresariales y bots conectados',
+    icon: Zap,
+    tagA: 'Cero Manual',
+    tagB: 'Integración APIs',
+  },
+  {
+    id: 'design',
+    label: 'Diseño & Redes',
+    file: 'tgb_brand_studio.fig',
+    badge: 'UI/UX + Ads',
+    title: 'Identidad Visual, Figma & Growth Digital',
+    stack: 'Figma • Photoshop • Illustrator • Meta Ads',
+    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Diseño gráfico profesional, branding y gestión de redes sociales',
+    icon: Palette,
+    tagA: 'Branding 360°',
+    tagB: 'Contenido & Leads',
+  },
+];
 
 export default function Hero() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) {
+        setActiveIdx((prev) => (prev + 1) % HERO_PILLARS.length);
+      }
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const active = HERO_PILLARS[activeIdx];
+
   return (
     <section
       id="inicio"
@@ -16,15 +97,16 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          <div className="lg:col-span-7 text-left space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Columna Izquierda: Propuesta de Valor Clara 360° */}
+          <div className="lg:col-span-6 text-left space-y-6">
             <div
               style={{ '--hero-delay': '40ms' }}
               className="hero-anim inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full theme-bg-secondary border theme-border shadow-sm"
             >
               <span className="w-2 h-2 rounded-full bg-cyanNeon animate-pulse" />
               <span className="font-mono text-xs uppercase tracking-widest theme-cyan font-semibold">
-                SOFTWARE A MEDIDA &amp; APPS MÓVILES
+                ESTUDIO DIGITAL 360°
               </span>
               <span aria-hidden="true" className="hidden sm:inline-block theme-text-muted">|</span>
               <span className="text-xs theme-text-muted">
@@ -37,129 +119,172 @@ export default function Hero() {
 
             <h1
               style={{ '--hero-delay': '120ms' }}
-              className="hero-anim font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.55rem] tracking-tight leading-[1.1] text-gradient-cyber"
+              className="hero-anim font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] tracking-tight leading-[1.08] text-gradient-cyber"
             >
-              Desarrollo de Software a Medida, Web &amp; Apps Móviles Profesionales
+              Software a Medida, Automatización y Diseño para Hacer Crecer tu Negocio
             </h1>
 
             <p
-              style={{ '--hero-delay': '210ms' }}
-              className="hero-anim text-base sm:text-lg theme-text-secondary max-w-2xl leading-relaxed font-normal"
+              style={{ '--hero-delay': '200ms' }}
+              className="hero-anim text-base sm:text-lg theme-text-secondary max-w-xl leading-relaxed font-normal"
             >
-              Somos un equipo ágil y dedicado a transformar tus ideas en productos digitales de alto impacto: desde{' '}
-              <span className="theme-cyan font-semibold">Landing Pages de alta conversión</span> y{' '}
-              <span className="theme-cyan font-semibold">Sistemas Corporativos a Medida</span> hasta{' '}
-              <span className="theme-cyan font-semibold">Aplicaciones Móviles</span>, automatización y diseño de marca.
+              Somos un estudio ágil que une ingeniería y creatividad en un solo lugar:{' '}
+              <span className="theme-cyan font-semibold">Landing Pages y Sistemas Web</span>,{' '}
+              <span className="theme-cyan font-semibold">Apps Móviles</span>,{' '}
+              <span className="theme-cyan font-semibold">Bots de Automatización</span> y{' '}
+              <span className="theme-cyan font-semibold">Diseño Gráfico con Redes Sociales</span>.
             </p>
 
+            {/* Chips interactivos de todo lo que hacemos */}
+            <div style={{ '--hero-delay': '250ms' }} className="hero-anim flex flex-wrap gap-2">
+              {HERO_PILLARS.map((pillar, idx) => {
+                const Icon = pillar.icon;
+                const isSelected = idx === activeIdx;
+                return (
+                  <button
+                    key={pillar.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveIdx(idx);
+                      setPaused(true);
+                    }}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs border transition-all ${
+                      isSelected
+                        ? 'bg-electric/15 border-cyanNeon/60 theme-cyan shadow-glow-cyan font-semibold'
+                        : 'theme-bg-secondary theme-border theme-text-secondary hover:border-cyanNeon/40'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{pillar.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* CTAs */}
             <div
-              style={{ '--hero-delay': '290ms' }}
-              className="hero-anim flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
+              style={{ '--hero-delay': '300ms' }}
+              className="hero-anim flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1"
             >
               <a
                 href="#contacto"
-                className="btn-sheen inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-electric hover:bg-cyan-600 active:scale-[0.98] text-white font-display font-bold text-base shadow-glow-blue hover:shadow-glow-cyan transition-all duration-300 border border-cyan-400/40 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanNeon"
+                className="btn-sheen inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-electric hover:bg-cyan-600 active:scale-[0.98] text-white font-display font-bold text-base shadow-glow-blue hover:shadow-glow-cyan transition-all duration-300 border border-cyan-400/40 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanNeon"
               >
-                <span>Iniciar un Proyecto</span>
+                <span>Cotizar mi Proyecto</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </a>
               <a
-                href="#desarrollos"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl theme-bg-secondary hover:border-cyanNeon/60 theme-text-primary font-display font-semibold text-base border theme-border transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanNeon"
+                href="#servicios"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl theme-bg-secondary hover:border-cyanNeon/60 theme-text-primary font-display font-semibold text-base border theme-border transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanNeon"
               >
-                <FolderKanban className="w-5 h-5 theme-cyan" aria-hidden="true" />
-                <span>Ver Desarrollos</span>
+                <Layers className="w-5 h-5 theme-cyan" aria-hidden="true" />
+                <span>Ver Servicios 360°</span>
               </a>
             </div>
 
+            {/* Garantías Clave */}
             <div
               style={{ '--hero-delay': '370ms' }}
-              className="hero-anim grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 tabular-nums"
+              className="hero-anim grid grid-cols-3 gap-3 pt-2 tabular-nums"
             >
-              <div className="cyber-card rounded-2xl p-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-electric/15 border border-electric/40 flex items-center justify-center theme-cyan shrink-0 mt-0.5">
-                  <Check className="w-5 h-5" aria-hidden="true" />
+              <div className="cyber-card rounded-2xl p-3.5 flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-electric/15 border border-electric/40 flex items-center justify-center theme-cyan shrink-0">
+                  <Check className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <div>
-                  <p className="font-display font-bold text-sm theme-text-primary">100% a Medida</p>
-                  <p className="font-mono text-[11px] theme-text-muted leading-snug mt-0.5">Adaptado a tu negocio</p>
-                </div>
-              </div>
-
-              <div className="cyber-card rounded-2xl p-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-cyanNeon/15 border border-cyanNeon/40 flex items-center justify-center theme-cyan shrink-0 mt-0.5">
-                  <Zap className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="font-display font-bold text-sm theme-text-primary">Enfoque UX/UI</p>
-                  <p className="font-mono text-[11px] theme-text-muted leading-snug mt-0.5">Interfaces rápidas e intuitivas</p>
+                <div className="min-w-0">
+                  <p className="font-display font-bold text-xs sm:text-sm theme-text-primary truncate">100% Tuyo</p>
+                  <p className="font-mono text-[10px] theme-text-muted truncate">Código y Diseño</p>
                 </div>
               </div>
 
-              <div className="cyber-card rounded-2xl p-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-electric/15 border border-electric/40 flex items-center justify-center theme-cyan shrink-0 mt-0.5">
-                  <Users className="w-5 h-5" aria-hidden="true" />
+              <div className="cyber-card rounded-2xl p-3.5 flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-cyanNeon/15 border border-cyanNeon/40 flex items-center justify-center theme-cyan shrink-0">
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <div>
-                  <p className="font-display font-bold text-sm theme-text-primary">Trato Directo</p>
-                  <p className="font-mono text-[11px] theme-text-muted leading-snug mt-0.5">Equipo cercano y dedicado</p>
+                <div className="min-w-0">
+                  <p className="font-display font-bold text-xs sm:text-sm theme-text-primary truncate">Tech + Marca</p>
+                  <p className="font-mono text-[10px] theme-text-muted truncate">Todo Integrado</p>
+                </div>
+              </div>
+
+              <div className="cyber-card rounded-2xl p-3.5 flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-electric/15 border border-electric/40 flex items-center justify-center theme-cyan shrink-0">
+                  <Users className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-display font-bold text-xs sm:text-sm theme-text-primary truncate">Trato Directo</p>
+                  <p className="font-mono text-[10px] theme-text-muted truncate">Sprints Reales</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div style={{ '--hero-delay': '200ms' }} className="lg:col-span-5 hero-anim relative flex items-center justify-center">
-            <div className="relative w-full rounded-3xl cyber-card overflow-hidden p-3 shadow-2xl">
+          {/* Columna Derecha: Studio Showcase Interactivo en Vivo */}
+          <div
+            style={{ '--hero-delay': '200ms' }}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            className="lg:col-span-6 hero-anim relative flex items-center justify-center"
+          >
+            <div className="relative w-full rounded-3xl cyber-card overflow-hidden p-3.5 shadow-2xl">
+              {/* Barra de ventana */}
               <div className="flex items-center justify-between pb-3 px-3 pt-1 border-b theme-border">
-                <div className="flex items-center gap-2">
-                  <span aria-hidden="true" className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <span aria-hidden="true" className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <span aria-hidden="true" className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                  <span className="ml-2 font-mono text-xs theme-text-secondary" translate="no">
-                    tgb_app_dashboard.tsx
+                <div className="flex items-center gap-2 min-w-0">
+                  <span aria-hidden="true" className="w-3 h-3 rounded-full bg-red-500/80 shrink-0" />
+                  <span aria-hidden="true" className="w-3 h-3 rounded-full bg-yellow-500/80 shrink-0" />
+                  <span aria-hidden="true" className="w-3 h-3 rounded-full bg-emerald-500/80 shrink-0" />
+                  <span className="ml-2 font-mono text-xs theme-text-secondary truncate" translate="no">
+                    {active.file}
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-mono text-[10px]">
-                  60&nbsp;FPS UI
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-mono text-[10px] shrink-0">
+                  {active.badge}
                 </span>
               </div>
 
-              <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden mt-3 group">
+              {/* Imagen / Preview Dinámico */}
+              <div key={active.id} className="story-stage-enter relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden mt-3 group">
                 <img
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
-                  alt="Dashboard corporativo desarrollado a medida por TGB Tech Studio con gráficos en tiempo real"
-                  className="w-full h-full object-cover object-left-top transform group-hover:scale-105 transition-transform duration-700"
+                  src={active.image}
+                  alt={active.alt}
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-obsidian/85 backdrop-blur-md border border-cyanNeon/30 flex items-center justify-between text-white">
-                  <div>
-                    <p className="font-display font-bold text-xs">Sistemas Web &amp; Apps Móviles</p>
-                    <p className="font-mono text-[10px] text-cyanNeon">React • React Native • Spring Boot</p>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3.5 rounded-xl bg-obsidian/85 backdrop-blur-md border border-cyanNeon/30 flex items-center justify-between gap-3 text-white">
+                  <div className="min-w-0">
+                    <p className="font-display font-bold text-sm truncate">{active.title}</p>
+                    <p className="font-mono text-[11px] text-cyanNeon truncate">{active.stack}</p>
                   </div>
-                  <span className="w-2.5 h-2.5 rounded-full bg-cyanNeon animate-ping" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-cyanNeon animate-ping shrink-0" />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 mt-3 pt-1">
-                <div className="p-3 rounded-xl theme-bg-tertiary border theme-border flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-electric text-white flex items-center justify-center font-bold text-xs shrink-0">
-                    iOS
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold theme-text-primary leading-tight">Apps Móviles</p>
-                    <p className="text-[10px] theme-text-muted truncate">iOS &amp; Android</p>
-                  </div>
-                </div>
-                <div className="p-3 rounded-xl theme-bg-tertiary border theme-border flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-cyanNeon text-obsidian flex items-center justify-center font-bold text-xs shrink-0">
-                    &lt;/&gt;
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold theme-text-primary leading-tight">Software a Medida</p>
-                    <p className="text-[10px] theme-text-muted truncate">100% Personalizado</p>
-                  </div>
-                </div>
+              {/* Pestañas inferiores rápidas + highlights */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-1">
+                {HERO_PILLARS.map((pillar, idx) => {
+                  const Icon = pillar.icon;
+                  const isSelected = idx === activeIdx;
+                  return (
+                    <button
+                      key={pillar.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveIdx(idx);
+                        setPaused(true);
+                      }}
+                      className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
+                        isSelected
+                          ? 'bg-electric/15 border-cyanNeon/60 theme-text-primary'
+                          : 'theme-bg-tertiary theme-border theme-text-muted hover:border-cyanNeon/40'
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'theme-cyan' : ''}`} aria-hidden="true" />
+                      <span className="font-mono text-[11px] font-semibold truncate">{pillar.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
