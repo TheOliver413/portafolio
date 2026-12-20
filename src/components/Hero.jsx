@@ -143,6 +143,7 @@ export default function Hero() {
               {HERO_PILLARS.map((pillar, idx) => {
                 const Icon = pillar.icon;
                 const isSelected = idx === activeIdx;
+                const isDesign = pillar.id === 'design';
                 return (
                   <button
                     key={pillar.id}
@@ -153,7 +154,11 @@ export default function Hero() {
                     }}
                     className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs border transition-all ${
                       isSelected
-                        ? 'bg-electric/15 border-cyanNeon/60 theme-cyan shadow-glow-cyan font-semibold'
+                        ? isDesign
+                          ? 'bg-crimson/15 border-crimson/60 text-crimson dark:text-rose-400 shadow-glow-crimson font-semibold'
+                          : 'bg-electric/15 border-cyanNeon/60 theme-cyan shadow-glow-cyan font-semibold'
+                        : isDesign
+                        ? 'theme-bg-secondary theme-border theme-text-secondary hover:border-crimson/50'
                         : 'theme-bg-secondary theme-border theme-text-secondary hover:border-cyanNeon/40'
                     }`}
                   >
@@ -240,7 +245,13 @@ export default function Hero() {
                     {active.file}
                   </span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-mono text-[10px] shrink-0">
+                <span
+                  className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] shrink-0 ${
+                    active.id === 'design'
+                      ? 'bg-crimson/20 text-crimson dark:text-rose-400'
+                      : 'bg-emerald-500/15 text-emerald-500'
+                  }`}
+                >
                   {active.badge}
                 </span>
               </div>
@@ -269,6 +280,7 @@ export default function Hero() {
                 {HERO_PILLARS.map((pillar, idx) => {
                   const Icon = pillar.icon;
                   const isSelected = idx === activeIdx;
+                  const isDesign = pillar.id === 'design';
                   return (
                     <button
                       key={pillar.id}
@@ -279,11 +291,18 @@ export default function Hero() {
                       }}
                       className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
                         isSelected
-                          ? 'bg-electric/15 border-cyanNeon/60 theme-text-primary'
+                          ? isDesign
+                            ? 'bg-crimson/15 border-crimson/60 theme-text-primary'
+                            : 'bg-electric/15 border-cyanNeon/60 theme-text-primary'
                           : 'theme-bg-tertiary theme-border theme-text-muted hover:border-cyanNeon/40'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'theme-cyan' : ''}`} aria-hidden="true" />
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          isSelected ? (isDesign ? 'text-crimson dark:text-rose-400' : 'theme-cyan') : ''
+                        }`}
+                        aria-hidden="true"
+                      />
                       <span className="font-mono text-[11px] font-semibold truncate">{pillar.label}</span>
                     </button>
                   );

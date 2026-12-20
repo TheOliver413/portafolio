@@ -136,6 +136,7 @@ export default function ServicesSection({ onSelectQuote }) {
         <div className="flex flex-wrap items-center gap-2.5 mb-10" role="tablist" aria-label="Categorías de servicios">
           {CATEGORIES.map((cat) => {
             const active = activeCategory === cat.id;
+            const isCreative = cat.id === 'growth';
             return (
               <button
                 key={cat.id}
@@ -145,7 +146,11 @@ export default function ServicesSection({ onSelectQuote }) {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-colors ${
                   active
-                    ? 'bg-electric text-white border border-cyan-400/40 shadow-glow-blue'
+                    ? isCreative
+                      ? 'bg-crimson text-white border border-rose-400/50 shadow-glow-crimson'
+                      : 'bg-electric text-white border border-cyan-400/40 shadow-glow-blue'
+                    : isCreative
+                    ? 'theme-bg-primary theme-text-secondary border theme-border hover:border-crimson/60 hover:text-crimson dark:hover:text-rose-400'
                     : 'theme-bg-primary theme-text-secondary border theme-border hover:border-cyanNeon/50'
                 }`}
               >
@@ -165,6 +170,15 @@ export default function ServicesSection({ onSelectQuote }) {
           className={viewMode === 'carousel' ? 'is-carousel' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'}
         >
           {filteredServices.map((srv) => {
+            const isCreative = srv.category === 'growth';
+            const accentText = isCreative ? 'text-crimson dark:text-rose-400' : 'theme-cyan';
+            const hoverTitle = isCreative
+              ? 'group-hover:text-crimson dark:group-hover:text-rose-400'
+              : 'group-hover:text-electric dark:group-hover:text-cyanNeon';
+            const badgeStyle = isCreative
+              ? 'bg-crimson/90 text-white border-rose-400/40'
+              : 'bg-obsidian/85 text-cyanNeon border-cyanNeon/30';
+
             const isWideBento = viewMode === 'bento' && srv.wide && activeCategory === 'all';
             if (isWideBento) {
               return (
@@ -183,22 +197,22 @@ export default function ServicesSection({ onSelectQuote }) {
                           {srv.featuredBadge}
                         </span>
                       ) : (
-                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-md text-[10px] font-mono text-cyanNeon border border-cyanNeon/30">
+                        <span className={`absolute top-3 left-3 px-2.5 py-1 rounded-md backdrop-blur-md text-[10px] font-mono border ${badgeStyle}`}>
                           {srv.badge}
                         </span>
                       )}
                     </div>
                     <div className="md:col-span-3 p-6 flex flex-col justify-between">
                       <div>
-                        <span className="font-mono text-[11px] theme-cyan uppercase tracking-widest">{srv.eyebrow}</span>
-                        <h3 className="font-display font-bold text-xl sm:text-2xl theme-text-primary mt-1 mb-2 group-hover:text-electric dark:group-hover:text-cyanNeon transition-colors">
+                        <span className={`font-mono text-[11px] uppercase tracking-widest ${accentText}`}>{srv.eyebrow}</span>
+                        <h3 className={`font-display font-bold text-xl sm:text-2xl theme-text-primary mt-1 mb-2 ${hoverTitle} transition-colors`}>
                           {srv.title}
                         </h3>
                         <p className="theme-text-secondary text-sm leading-relaxed mb-4">{srv.description}</p>
                         <ul className="space-y-1.5 text-xs theme-text-muted mb-4 font-mono">
                           {srv.bullets.map((b) => (
                             <li key={b} className="flex items-center gap-2">
-                              <span className="theme-cyan">✓</span> {b}
+                              <span className={accentText}>✓</span> {b}
                             </li>
                           ))}
                         </ul>
@@ -208,7 +222,7 @@ export default function ServicesSection({ onSelectQuote }) {
                         <a
                           href="#contacto"
                           onClick={() => onSelectQuote(srv.quoteType)}
-                          className="theme-cyan hover:underline inline-flex items-center gap-1 font-semibold"
+                          className={`${accentText} hover:underline inline-flex items-center gap-1 font-semibold`}
                         >
                           Cotizar →
                         </a>
@@ -230,19 +244,19 @@ export default function ServicesSection({ onSelectQuote }) {
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-md text-[10px] font-mono text-cyanNeon border border-cyanNeon/30">
+                    <span className={`absolute top-3 left-3 px-2.5 py-1 rounded-md backdrop-blur-md text-[10px] font-mono border ${badgeStyle}`}>
                       {srv.featuredBadge || srv.badge}
                     </span>
                   </div>
                   <div className="p-6 pb-4">
-                    <h3 className="font-display font-bold text-xl theme-text-primary mb-2 group-hover:text-electric dark:group-hover:text-cyanNeon transition-colors">
+                    <h3 className={`font-display font-bold text-xl theme-text-primary mb-2 ${hoverTitle} transition-colors`}>
                       {srv.title}
                     </h3>
                     <p className="theme-text-secondary text-sm leading-relaxed mb-4">{srv.description}</p>
                     <ul className="space-y-1.5 text-xs theme-text-muted font-mono">
                       {srv.bullets.map((b) => (
                         <li key={b} className="flex items-center gap-2">
-                          <span className="theme-cyan">✓</span> {b}
+                          <span className={accentText}>✓</span> {b}
                         </li>
                       ))}
                     </ul>
@@ -253,7 +267,7 @@ export default function ServicesSection({ onSelectQuote }) {
                   <a
                     href="#contacto"
                     onClick={() => onSelectQuote(srv.quoteType)}
-                    className="theme-cyan hover:underline inline-flex items-center gap-1 font-semibold"
+                    className={`${accentText} hover:underline inline-flex items-center gap-1 font-semibold`}
                   >
                     Cotizar →
                   </a>
