@@ -68,32 +68,37 @@ export default function TechStackSection() {
           {visibleLayers.map((layer) => {
             const Icon = LAYER_ICONS[layer.id] || Code2;
             const isCyanAccent = layer.accent === 'cyanNeon';
+            const isCrimsonAccent = layer.accent === 'crimson';
+            const topBorder = isCrimsonAccent
+              ? 'border-t-crimson'
+              : isCyanAccent
+              ? 'border-t-cyanNeon'
+              : 'border-t-electric';
+            const labelColor = isCrimsonAccent
+              ? 'text-crimson dark:text-rose-400'
+              : isCyanAccent
+              ? 'theme-cyan'
+              : 'text-electric dark:text-cyanNeon';
+            const iconBox = isCrimsonAccent
+              ? 'bg-crimson/15 border border-crimson/40 text-crimson dark:text-rose-400'
+              : isCyanAccent
+              ? 'bg-cyanNeon/10 border border-cyanNeon/30 theme-cyan'
+              : 'bg-electric/15 border border-electric/40 theme-cyan';
+
             return (
               <div
                 key={layer.id}
-                className={`stack-layer cyber-card rounded-2xl p-7 border-t-2 ${
-                  isCyanAccent ? 'border-t-cyanNeon' : 'border-t-electric'
-                } flex flex-col justify-between`}
+                className={`stack-layer cyber-card rounded-2xl p-7 border-t-2 ${topBorder} flex flex-col justify-between`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <div>
-                      <span
-                        className={`font-mono text-xs uppercase tracking-widest ${
-                          isCyanAccent ? 'theme-cyan' : 'text-electric dark:text-cyanNeon'
-                        }`}
-                      >
+                      <span className={`font-mono text-xs uppercase tracking-widest ${labelColor}`}>
                         {layer.capa}
                       </span>
                       <h3 className="font-display font-bold text-xl theme-text-primary mt-1">{layer.title}</h3>
                     </div>
-                    <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center theme-cyan shrink-0 ${
-                        isCyanAccent
-                          ? 'bg-cyanNeon/10 border border-cyanNeon/30'
-                          : 'bg-electric/15 border border-electric/40'
-                      }`}
-                    >
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${iconBox}`}>
                       <Icon className="w-6 h-6" aria-hidden="true" />
                     </div>
                   </div>
@@ -105,7 +110,15 @@ export default function TechStackSection() {
                         className="px-3 py-1.5 rounded-xl theme-bg-primary border theme-border text-xs font-medium theme-text-primary flex items-center gap-2"
                       >
                         <span
-                          className={`w-2 h-2 rounded-full ${idx % 2 === 0 ? 'bg-cyanNeon' : 'bg-electric'}`}
+                          className={`w-2 h-2 rounded-full ${
+                            isCrimsonAccent
+                              ? idx % 2 === 0
+                                ? 'bg-crimson'
+                                : 'bg-cyanNeon'
+                              : idx % 2 === 0
+                              ? 'bg-cyanNeon'
+                              : 'bg-electric'
+                          }`}
                         />
                         {item}
                       </span>
@@ -114,7 +127,9 @@ export default function TechStackSection() {
                 </div>
                 <div className="pt-4 border-t theme-border flex items-center justify-between text-xs font-mono theme-text-muted">
                   <span>{layer.footerLeft}</span>
-                  <span className="theme-cyan">{layer.footerRight}</span>
+                  <span className={isCrimsonAccent ? 'text-crimson dark:text-rose-400' : 'theme-cyan'}>
+                    {layer.footerRight}
+                  </span>
                 </div>
               </div>
             );

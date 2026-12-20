@@ -209,31 +209,55 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
               </p>
             </div>
 
-            <div className="cyber-card rounded-2xl p-6 border-l-4 border-l-cyanNeon">
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-electric to-cyanNeon p-[1px] shrink-0">
-                  <div
-                    className="w-full h-full theme-bg-primary rounded-2xl flex items-center justify-center font-display font-extrabold text-xl theme-text-primary"
-                    translate="no"
-                  >
-                    OB
+            {/* Tarjetas de Liderazgo (Ingeniería + Diseño & Estrategia Visual) */}
+            <div className="space-y-4">
+              <div className="cyber-card rounded-2xl p-5 border-l-4 border-l-cyanNeon">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-electric to-cyanNeon p-[1px] shrink-0">
+                    <div
+                      className="w-full h-full theme-bg-primary rounded-2xl flex items-center justify-center font-display font-extrabold text-base theme-text-primary"
+                      translate="no"
+                    >
+                      OB
+                    </div>
+                  </div>
+                  <div className="min-w-0">
+                    <span className="font-mono text-[10px] uppercase tracking-widest theme-cyan">
+                      {CONTACT_INFO.role}
+                    </span>
+                    <h3 className="font-display font-bold text-base theme-text-primary" translate="no">
+                      {CONTACT_INFO.founder}
+                    </h3>
+                    <p className="text-xs theme-text-muted truncate">
+                      Software Full Stack, Apps &amp; Automatización
+                    </p>
                   </div>
                 </div>
-                <div className="min-w-0">
-                  <span className="font-mono text-[11px] uppercase tracking-widest theme-cyan">
-                    {CONTACT_INFO.role}
-                  </span>
-                  <h3 className="font-display font-bold text-lg theme-text-primary" translate="no">
-                    {CONTACT_INFO.founder}
-                  </h3>
-                  <p className="text-xs theme-text-muted truncate">
-                    Ingeniero de Software Full Stack • {CONTACT_INFO.brand}
-                  </p>
+              </div>
+
+              <div className="cyber-card rounded-2xl p-5 border-l-4 border-l-crimson">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-crimson to-rose-400 p-[1px] shrink-0">
+                    <div
+                      className="w-full h-full theme-bg-primary rounded-2xl flex items-center justify-center font-display font-extrabold text-base theme-text-primary"
+                      translate="no"
+                    >
+                      IA
+                    </div>
+                  </div>
+                  <div className="min-w-0">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-crimson dark:text-rose-400">
+                      {CONTACT_INFO.designRole}
+                    </span>
+                    <h3 className="font-display font-bold text-base theme-text-primary" translate="no">
+                      {CONTACT_INFO.designLead}
+                    </h3>
+                    <p className="text-xs theme-text-muted truncate">
+                      Branding B2B/B2C, Modelado 3D, VR &amp; Motion
+                    </p>
+                  </div>
                 </div>
               </div>
-              <p className="theme-text-secondary text-xs leading-relaxed mt-4 pt-4 border-t theme-border">
-                “Somos un equipo pequeño con grandes ganas de hacer las cosas bien: combinamos atención cercana, excelente experiencia de usuario y las mejores tecnologías para entregar software del que te sientas orgulloso.”
-              </p>
             </div>
 
             <div className="space-y-3.5">
@@ -403,8 +427,9 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
                       <option value="Automatización de Procesos & Bots">Automatización de Procesos &amp; Bots</option>
                       <option value="Backend / APIs / Soporte Cloud">Backend / APIs / Soporte Cloud</option>
                     </optgroup>
-                    <optgroup label="Diseño, Marca &amp; Redes">
+                    <optgroup label="Diseño, 3D, Marca &amp; Redes">
                       <option value="Diseño Gráfico / Branding / UI-UX">Diseño Gráfico / Branding / UI-UX</option>
+                      <option value="Modelado 3D / Renders / Motion Graphics">Modelado 3D / Renders / Motion Graphics</option>
                       <option value="Manejo de Redes Sociales & Growth">Manejo de Redes Sociales &amp; Growth</option>
                     </optgroup>
                     <optgroup label="Paquetes Integrales">

@@ -53,15 +53,15 @@ const HERO_PILLARS = [
   },
   {
     id: 'design',
-    label: 'Diseño & Redes',
-    file: 'tgb_brand_studio.fig',
-    badge: 'UI/UX + Ads',
-    title: 'Identidad Visual, Figma & Growth Digital',
-    stack: 'Figma • Photoshop • Illustrator • Meta Ads',
+    label: 'Diseño, 3D & Redes',
+    file: 'tgb_brand_3d.fig',
+    badge: '3D • Motion • Ads',
+    title: 'Branding B2B/B2C, Modelado 3D, VR & Motion',
+    stack: 'Figma • Photoshop • Illustrator • 3D / VR • After Effects',
     image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Diseño gráfico profesional, branding y gestión de redes sociales',
+    alt: 'Diseño gráfico profesional, modelado 3D, branding y gestión de redes sociales',
     icon: Palette,
-    tagA: 'Branding 360°',
+    tagA: 'Branding & 3D',
     tagB: 'Contenido & Leads',
   },
 ];
@@ -93,7 +93,7 @@ export default function Hero() {
       />
       <div
         aria-hidden="true"
-        className="hero-orb-2 absolute bottom-10 left-10 w-[360px] h-[360px] bg-cyanNeon/10 rounded-full blur-[120px] pointer-events-none z-0"
+        className="hero-orb-2 absolute bottom-10 left-10 w-[360px] h-[360px] bg-crimson/10 rounded-full blur-[120px] pointer-events-none z-0"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -110,9 +110,12 @@ export default function Hero() {
               </span>
               <span aria-hidden="true" className="hidden sm:inline-block theme-text-muted">|</span>
               <span className="text-xs theme-text-muted">
-                Liderado por{' '}
                 <strong className="theme-text-primary font-semibold" translate="no">
                   Oliver Borda
+                </strong>{' '}
+                &amp;{' '}
+                <strong className="text-crimson dark:text-rose-400 font-semibold" translate="no">
+                  Iván Arias
                 </strong>
               </span>
             </div>

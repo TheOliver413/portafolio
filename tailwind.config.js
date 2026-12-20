@@ -10,6 +10,8 @@ export default {
         surface: '#111827',
         electric: '#0e7490',
         cyanNeon: '#06b6d4',
+        crimson: '#e11d48',
+        crimsonDark: '#be123c',
         borderSubtle: '#1f2937',
       },
       fontFamily: {
@@ -20,6 +22,7 @@ export default {
       boxShadow: {
         'glow-blue': '0 0 25px -4px rgba(14, 116, 144, 0.5)',
         'glow-cyan': '0 0 25px -4px rgba(6, 182, 212, 0.4)',
+        'glow-crimson': '0 0 25px -4px rgba(225, 29, 72, 0.42)',
         'glow-lg': '0 0 45px -10px rgba(6, 182, 212, 0.32)',
       },
     },

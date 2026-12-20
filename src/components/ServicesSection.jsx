@@ -2,10 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import { SERVICES } from '../data/portfolioData';
 
 const CATEGORIES = [
-  { id: 'all', label: 'Todos (9)' },
+  { id: 'all', label: 'Todos (10)' },
   { id: 'software', label: 'Software & Apps' },
   { id: 'automation', label: 'Automatización & Cloud' },
-  { id: 'growth', label: 'Diseño & Growth' },
+  { id: 'growth', label: 'Diseño, 3D & Growth' },
 ];
 
 export default function ServicesSection({ onSelectQuote }) {
