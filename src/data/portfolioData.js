@@ -303,23 +303,59 @@ export const TECH_LAYERS = [
 
 export const FAQS = [
   {
-    question: '¿El código fuente y el diseño son 100% míos al finalizar?',
+    category: 'software',
+    tag: 'Propiedad',
+    question: '¿El código fuente y los diseños editables son 100% míos al finalizar?',
     answer:
-      'Sí. Todo el código fuente, bases de datos, repositorios y archivos editables de diseño (Figma, Illustrator, Photoshop) se entregan a tu nombre sin ataduras ni cobros mensuales obligatorios de licencia.',
+      'Sí. Todo el código fuente, bases de datos, repositorios en GitHub y archivos editables de diseño (Figma, Illustrator, Photoshop) se entregan a tu nombre sin ataduras ni cobros mensuales obligatorios de licencia.',
   },
   {
-    question: '¿Cuánto tiempo toma lanzar una Landing Page, un MVP o una App?',
+    category: 'software',
+    tag: 'Tiempos',
+    question: '¿Cuánto tiempo toma lanzar una Landing Page, un MVP o una App Móvil?',
     answer:
-      'Una Landing Page profesional suele estar lista en 5 a 10 días. Un MVP o Sistema Web a medida toma entre 3 y 6 semanas trabajando por sprints con entregas y demos cada semana.',
+      'Una Landing Page profesional suele estar lista en 5 a 10 días. Un MVP o Sistema Web a medida toma entre 3 y 6 semanas trabajando por sprints con avances y demostraciones reales cada semana.',
   },
   {
-    question: '¿Puedo contratar solo diseño gráfico, redes sociales o automatización?',
+    category: 'design',
+    tag: 'Servicios Sueltos',
+    question: '¿Puedo contratar solo diseño gráfico, manejo de redes o automatización?',
     answer:
       'Claro que sí. Puedes contratar cada servicio por separado (por ejemplo, solo identidad visual, gestión mensual de redes o un bot de WhatsApp con n8n) o combinarlos en un Paquete Startup 360°.',
   },
   {
-    question: '¿Cómo manejan los pagos y el soporte después de la entrega?',
+    category: 'software',
+    tag: 'Automatización',
+    question: '¿Cómo funcionan los bots de WhatsApp y la automatización de procesos?',
     answer:
-      'Trabajamos por hitos transparentes (inicio, avances aprobados y entrega final en producción). Además, incluimos garantía técnica post-entrega y planes opcionales de mantenimiento evolutivo.',
+      'Conectamos tus formularios, WhatsApp, CRM, hojas de Excel y pasarelas de pago usando herramientas como n8n, webhooks y APIs a medida para responder clientes 24/7, agendar citas o generar reportes sin trabajo manual.',
+  },
+  {
+    category: 'design',
+    tag: 'Marca & Redes',
+    question: '¿Qué incluye el servicio de Diseño Gráfico, Branding y Redes Sociales?',
+    answer:
+      'Trabajamos junto a nuestro especialista creativo en diseño de logotipos, manual de marca, prototipos UI/UX en Figma, piezas publicitarias, edición de reels y parrilla estratégica mensual para Instagram, LinkedIn o TikTok.',
+  },
+  {
+    category: 'payments',
+    tag: 'Pagos',
+    question: '¿Cómo manejan los pagos y el presupuesto del proyecto?',
+    answer:
+      'Trabajamos por hitos transparentes (un anticipo al iniciar, avances aprobados y saldo contra entrega en producción). Nos adaptamos al alcance real de tu startup o negocio sin costos ocultos.',
+  },
+  {
+    category: 'payments',
+    tag: 'Despliegue',
+    question: '¿Incluyen dominio, hosting en la nube y publicación en tiendas de Apps?',
+    answer:
+      'Te asesoramos y configuramos todo el despliegue en plataformas modernas (Vercel, servidores cloud, SSL y base de datos) y te acompañamos paso a paso en la publicación de tu app en Google Play y App Store.',
+  },
+  {
+    category: 'payments',
+    tag: 'Soporte',
+    question: '¿Qué pasa después de entregar el proyecto? ¿Ofrecen soporte y mejoras?',
+    answer:
+      'Cada entrega incluye capacitación para tu equipo y garantía técnica post-lanzamiento. Si luego deseas sumar nuevas funciones, automatizaciones o mantenimiento mensual, seguimos acompañándote.',
   },
 ];
