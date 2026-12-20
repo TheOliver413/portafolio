@@ -8,7 +8,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chatear por WhatsApp con TGB Tech Studio"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-display font-semibold text-xs shadow-lg hover:shadow-xl transition-all duration-300 border border-emerald-400/40 group"
+      className="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-40 inline-flex items-center gap-2.5 px-3.5 md:px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-display font-semibold text-xs shadow-lg hover:shadow-xl transition-all duration-300 border border-emerald-400/40 group"
     >
       <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
       <span className="hidden sm:inline">¿Cotizamos?</span>
