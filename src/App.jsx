@@ -69,9 +69,16 @@ export default function App() {
           }
         });
       },
-      { rootMargin: '0px 0px -60px 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px 80px 0px', threshold: 0.01 }
     );
-    revealEls.forEach((el) => observer.observe(el));
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 80) {
+        el.classList.add('is-visible');
+      } else {
+        observer.observe(el);
+      }
+    });
     return () => observer.disconnect();
   }, []);
 

@@ -358,7 +358,7 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
             </div>
           </div>
 
-          <div data-reveal="right" style={{ '--reveal-delay': '120ms' }} className="lg:col-span-7">
+          <div className="lg:col-span-7">
             <form ref={formRef} noValidate onSubmit={handleWhatsAppSubmit} className="cyber-card rounded-3xl p-7 sm:p-10 space-y-6">
               <div className="flex items-center justify-between border-b theme-border pb-4">
                 <div>
