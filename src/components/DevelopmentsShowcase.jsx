@@ -62,7 +62,7 @@ export default function DevelopmentsShowcase({ onSelectQuote }) {
   return (
     <section id="desarrollos" className="relative py-24 lg:py-32 theme-bg-primary border-t theme-border overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="section-header text-center max-w-3xl mx-auto mb-12">
+        <div data-reveal className="section-header text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyanNeon/10 border border-cyanNeon/30 theme-cyan font-mono text-xs uppercase tracking-widest mb-4">
             <span>// 02. DESARROLLOS EN PRÁCTICA</span>
           </div>
@@ -127,12 +127,12 @@ export default function DevelopmentsShowcase({ onSelectQuote }) {
             </div>
           </div>
 
-          <div key={storyIndex} className="story-stage-enter grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
-            <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] overflow-hidden bg-obsidian">
+          <div key={storyIndex} className="story-stage-enter grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch lg:h-[450px]">
+            <div className="lg:col-span-7 relative h-[250px] sm:h-[320px] lg:h-full overflow-hidden bg-obsidian">
               <img
                 src={currentStory.img}
                 alt={currentStory.alt}
-                className="w-full h-full object-cover transition-transform duration-700"
+                className="story-img-enter w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
@@ -143,20 +143,20 @@ export default function DevelopmentsShowcase({ onSelectQuote }) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <h3 className="font-display font-extrabold text-2xl sm:text-3xl theme-text-primary leading-tight">
+            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+              <div className="space-y-3.5">
+                <h3 className="font-display font-extrabold text-xl sm:text-2xl theme-text-primary leading-tight">
                   {currentStory.title}
                 </h3>
 
-                <div className="p-3.5 rounded-xl theme-bg-tertiary border theme-border">
+                <div className="p-3 rounded-xl theme-bg-tertiary border theme-border">
                   <p className="font-mono text-[10px] uppercase tracking-widest theme-text-muted mb-1">// El Reto Habitual</p>
-                  <p className="text-xs sm:text-sm theme-text-secondary">{currentStory.challenge}</p>
+                  <p className="text-xs sm:text-sm theme-text-secondary line-clamp-2">{currentStory.challenge}</p>
                 </div>
 
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-widest theme-cyan mb-1.5">// Qué Construimos</p>
-                  <p className="text-sm theme-text-secondary leading-relaxed">{currentStory.solution}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-widest theme-cyan mb-1">// Qué Construimos</p>
+                  <p className="text-xs sm:text-sm theme-text-secondary leading-relaxed line-clamp-3">{currentStory.solution}</p>
                 </div>
 
                 <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs theme-text-muted">
@@ -168,11 +168,11 @@ export default function DevelopmentsShowcase({ onSelectQuote }) {
                 </div>
               </div>
 
-              <div className="pt-4 border-t theme-border flex items-center justify-between gap-4">
+              <div className="pt-4 mt-4 border-t theme-border flex items-center justify-between gap-4 shrink-0">
                 <a
                   href="#contacto"
                   onClick={() => onSelectQuote(currentStory.quoteType)}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-electric hover:bg-cyan-600 text-white font-display font-bold text-xs sm:text-sm shadow-glow-blue transition-colors"
+                  className="btn-sheen inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-electric hover:bg-cyan-600 text-white font-display font-bold text-xs sm:text-sm shadow-glow-blue transition-colors"
                 >
                   <span>Cotizar un proyecto así</span>
                   <span>→</span>

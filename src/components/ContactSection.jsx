@@ -196,7 +196,7 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 space-y-8">
+          <div data-reveal="left" className="lg:col-span-5 space-y-8">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-electric/10 border border-electric/30 theme-cyan font-mono text-xs uppercase tracking-widest mb-4">
                 <span>// 05. HABLEMOS DE TU PROYECTO</span>
@@ -305,7 +305,7 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div data-reveal="right" style={{ '--reveal-delay': '120ms' }} className="lg:col-span-7">
             <form ref={formRef} onSubmit={handleWhatsAppSubmit} className="cyber-card rounded-3xl p-7 sm:p-10 space-y-6">
               <div className="flex items-center justify-between border-b theme-border pb-4">
                 <div>

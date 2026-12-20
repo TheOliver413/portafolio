@@ -30,7 +30,7 @@ export default function TechStackSection() {
   return (
     <section id="tecnologias" className="relative py-24 lg:py-32 theme-bg-primary border-t theme-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="section-header text-center max-w-3xl mx-auto mb-12">
+        <div data-reveal className="section-header text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-electric/10 border border-electric/30 theme-cyan font-mono text-xs uppercase tracking-widest mb-4">
             <span>// 04. HERRAMIENTAS &amp; TECNOLOGÍAS</span>
           </div>

@@ -4,7 +4,7 @@ export default function FaqSection() {
   return (
     <section id="faq" className="relative py-20 lg:py-24 theme-bg-primary border-t theme-border">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+        <div data-reveal className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyanNeon/10 border border-cyanNeon/30 theme-cyan font-mono text-xs uppercase tracking-widest mb-4">
             <span>// PREGUNTAS FRECUENTES</span>
           </div>

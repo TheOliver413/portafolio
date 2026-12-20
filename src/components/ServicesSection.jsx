@@ -68,7 +68,7 @@ export default function ServicesSection({ onSelectQuote }) {
     <section id="servicios" className="relative py-24 lg:py-32 theme-bg-secondary border-t theme-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <div className="section-header max-w-2xl">
+          <div data-reveal className="section-header max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-electric/10 border border-electric/30 theme-cyan font-mono text-xs uppercase tracking-widest mb-4">
               <span>// 01. SERVICIOS ESPECIALIZADOS</span>
             </div>

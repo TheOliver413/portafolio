@@ -31,7 +31,7 @@ export default function ApproachSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
+          <div data-reveal="left" className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyanNeon/10 border border-cyanNeon/30 theme-cyan font-mono text-xs uppercase tracking-widest">
               <span>// 03. POR QUÉ TRABAJAR CON NOSOTROS</span>
             </div>
@@ -92,7 +92,7 @@ export default function ApproachSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div data-reveal="right" style={{ '--reveal-delay': '120ms' }} className="lg:col-span-6">
             <div className="cyber-card rounded-3xl p-6 sm:p-8 space-y-6">
               <div className="flex items-center gap-4 pb-4 border-b theme-border">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-electric to-cyanNeon flex items-center justify-center text-white font-bold text-lg">

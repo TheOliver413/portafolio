@@ -246,8 +246,38 @@ html.js-anim .hero-anim {
 }
 
 @media (hover: hover) {
+  .service-card {
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.35s ease,
+                box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
   .service-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-8px) scale(1.01);
+  }
+}
+
+/* Scroll Reveal fluido y notorio */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-anim [data-reveal] {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translate3d(0, 28px, 0) scale(0.97);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform, filter;
+  }
+  html.js-anim [data-reveal="left"] {
+    transform: translate3d(-34px, 0, 0) scale(0.98);
+  }
+  html.js-anim [data-reveal="right"] {
+    transform: translate3d(34px, 0, 0) scale(0.98);
+  }
+  html.js-anim [data-reveal].is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -295,17 +325,52 @@ html.js-anim .hero-anim {
 }
 
 @keyframes storyFadeIn {
-  from { opacity: 0; transform: translateY(8px) scale(0.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(0, 18px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes storyImageZoom {
+  from {
+    opacity: 0.45;
+    transform: scale(1.07);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .story-stage-enter {
-  animation: storyFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: storyFadeIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.story-img-enter {
+  animation: storyImageZoom 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.story-thumb {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.story-thumb:hover {
+  transform: translateY(-3px);
 }
 
 .story-thumb.is-active {
-  border-color: rgba(6, 182, 212, 0.8);
-  box-shadow: 0 0 24px -6px rgba(6, 182, 212, 0.35);
+  border-color: rgba(6, 182, 212, 0.85);
+  box-shadow: 0 0 26px -6px rgba(6, 182, 212, 0.42);
+  transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
