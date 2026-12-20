@@ -15,6 +15,7 @@ export default function DevelopmentsShowcase({ onSelectQuote }) {
   const lastTickRef = useRef(performance.now());
 
   const currentStory = STORIES[storyIndex];
+  const isCrimson = currentStory.accent === 'crimson';
 
   const selectStory = (idx) => {
     setStoryIndex((idx + STORIES.length) % STORIES.length);
@@ -86,15 +87,25 @@ export default function DevelopmentsShowcase({ onSelectQuote }) {
         >
           <div className="h-1 w-full theme-bg-secondary overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-electric to-cyanNeon"
+              className={`h-full bg-gradient-to-r ${
+                isCrimson ? 'from-crimson to-rose-400' : 'from-electric to-cyanNeon'
+              }`}
               style={{ width: `${progress}%` }}
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b theme-border theme-bg-secondary/70">
             <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-cyanNeon animate-pulse" />
-              <span className="font-mono text-xs theme-cyan font-semibold uppercase tracking-wider">
+              <span
+                className={`w-2.5 h-2.5 rounded-full animate-pulse ${
+                  isCrimson ? 'bg-crimson' : 'bg-cyanNeon'
+                }`}
+              />
+              <span
+                className={`font-mono text-xs font-semibold uppercase tracking-wider ${
+                  isCrimson ? 'text-crimson dark:text-rose-400' : 'theme-cyan'
+                }`}
+              >
                 CASO 0{storyIndex + 1} / 0{STORIES.length}
               </span>
               <span aria-hidden="true" className="theme-text-muted">•</span>
@@ -155,7 +166,13 @@ export default function DevelopmentsShowcase({ onSelectQuote }) {
                 </div>
 
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-widest theme-cyan mb-1">// Qué Construimos</p>
+                  <p
+                    className={`font-mono text-[10px] uppercase tracking-widest mb-1 ${
+                      isCrimson ? 'text-crimson dark:text-rose-400' : 'theme-cyan'
+                    }`}
+                  >
+                    // Qué Construimos
+                  </p>
                   <p className="text-xs sm:text-sm theme-text-secondary leading-relaxed line-clamp-3">{currentStory.solution}</p>
                 </div>
 
@@ -172,7 +189,11 @@ export default function DevelopmentsShowcase({ onSelectQuote }) {
                 <a
                   href="#contacto"
                   onClick={() => onSelectQuote(currentStory.quoteType)}
-                  className="btn-sheen inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-electric hover:bg-cyan-600 text-white font-display font-bold text-xs sm:text-sm shadow-glow-blue transition-colors"
+                  className={`btn-sheen inline-flex items-center gap-2 px-5 py-3 rounded-xl text-white font-display font-bold text-xs sm:text-sm transition-colors ${
+                    isCrimson
+                      ? 'bg-crimson hover:bg-rose-600 shadow-glow-crimson'
+                      : 'bg-electric hover:bg-cyan-600 shadow-glow-blue'
+                  }`}
                 >
                   <span>Cotizar un proyecto así</span>
                   <span>→</span>
@@ -183,21 +204,32 @@ export default function DevelopmentsShowcase({ onSelectQuote }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5" role="tablist" aria-label="Seleccionar caso de desarrollo">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" role="tablist" aria-label="Seleccionar caso de desarrollo">
           {STORIES.map((story, idx) => {
             const active = idx === storyIndex;
+            const thumbCrimson = story.accent === 'crimson';
             return (
               <button
                 key={story.shortTag}
                 type="button"
                 onClick={() => selectStory(idx)}
-                className={`story-thumb text-left cyber-card rounded-2xl p-3 flex items-center gap-3 transition-all focus-visible:outline-none ${
-                  idx === 4 ? 'col-span-2 sm:col-span-1' : ''
-                } ${active ? 'is-active' : 'opacity-75 hover:opacity-100'}`}
+                className={`story-thumb text-left cyber-card rounded-2xl p-3 flex items-center gap-2.5 transition-all focus-visible:outline-none ${
+                  active
+                    ? thumbCrimson
+                      ? 'border-crimson/85 shadow-glow-crimson -translate-y-0.5'
+                      : 'is-active'
+                    : 'opacity-75 hover:opacity-100'
+                }`}
               >
-                <img src={story.thumb} alt="" className="w-11 h-11 rounded-xl object-cover shrink-0" loading="lazy" />
+                <img src={story.thumb} alt="" className="w-10 h-10 rounded-xl object-cover shrink-0" loading="lazy" />
                 <div className="min-w-0">
-                  <span className="block font-mono text-[10px] theme-cyan">{story.shortTag}</span>
+                  <span
+                    className={`block font-mono text-[10px] ${
+                      thumbCrimson ? 'text-crimson dark:text-rose-400' : 'theme-cyan'
+                    }`}
+                  >
+                    {story.shortTag}
+                  </span>
                   <span className="block font-display font-bold text-xs theme-text-primary truncate">
                     {story.shortTitle}
                   </span>

@@ -217,14 +217,22 @@ export default function ServicesSection({ onSelectQuote }) {
                           ))}
                         </ul>
                       </div>
-                      <div className="pt-3 border-t theme-border flex items-center justify-between text-xs font-mono theme-text-muted">
-                        <span>{srv.tech}</span>
+                      <div className="pt-4 border-t theme-border space-y-3">
+                        <div className="flex items-center justify-between text-xs font-mono theme-text-muted">
+                          <span>Stack:</span>
+                          <span className={accentText}>{srv.tech}</span>
+                        </div>
                         <a
                           href="#contacto"
                           onClick={() => onSelectQuote(srv.quoteType)}
-                          className={`${accentText} hover:underline inline-flex items-center gap-1 font-semibold`}
+                          className={`btn-sheen w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-white font-display font-bold text-sm transition-all ${
+                            isCreative
+                              ? 'bg-crimson hover:bg-rose-600 shadow-glow-crimson'
+                              : 'bg-electric hover:bg-cyan-600 shadow-glow-blue'
+                          }`}
                         >
-                          Cotizar →
+                          <span>Cotizar este servicio</span>
+                          <span>→</span>
                         </a>
                       </div>
                     </div>
@@ -262,14 +270,22 @@ export default function ServicesSection({ onSelectQuote }) {
                     </ul>
                   </div>
                 </div>
-                <div className="px-6 pb-6 pt-3 border-t theme-border flex items-center justify-between text-xs font-mono theme-text-muted">
-                  <span>{srv.tech}</span>
+                <div className="px-6 pb-6 pt-4 border-t theme-border space-y-3">
+                  <div className="flex items-center justify-between text-xs font-mono theme-text-muted">
+                    <span>Stack:</span>
+                    <span className={accentText}>{srv.tech}</span>
+                  </div>
                   <a
                     href="#contacto"
                     onClick={() => onSelectQuote(srv.quoteType)}
-                    className={`${accentText} hover:underline inline-flex items-center gap-1 font-semibold`}
+                    className={`btn-sheen w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-white font-display font-bold text-sm transition-all ${
+                      isCreative
+                        ? 'bg-crimson hover:bg-rose-600 shadow-glow-crimson'
+                        : 'bg-electric hover:bg-cyan-600 shadow-glow-blue'
+                    }`}
                   >
-                    Cotizar →
+                    <span>Cotizar este servicio</span>
+                    <span>→</span>
                   </a>
                 </div>
               </article>

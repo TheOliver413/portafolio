@@ -226,18 +226,35 @@ export const STORIES = [
     quoteType: 'Automatización de Procesos & Bots',
   },
   {
-    shortTag: '05 • MARCA & 3D',
-    shortTitle: 'Diseño, 3D & Redes',
-    badge: 'Branding, 3D, Motion & Redes',
+    shortTag: '05 • BRANDING',
+    shortTitle: 'Marca & Print',
+    accent: 'crimson',
+    badge: 'Arquitectura de Marca B2B/B2C',
     img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1100&q=80',
     thumb: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=200&q=70',
-    alt: 'Diseño gráfico, modelado 3D, motion graphics y estrategia de redes sociales',
-    impact: 'Marca Sólida • Branding, 3D & Campañas Multicanal',
-    title: 'Identidad Visual, 3D, Motion & Growth',
-    challenge: 'Marcas sin identidad visual sólida ni material 3D/audiovisual profesional para destacar en campañas digitales.',
+    alt: 'Diseño gráfico, manual de marca B2B/B2C y artes finales para impresión',
+    impact: 'Cero Errores Técnicos • Fidelidad Cromática',
+    title: 'Arquitectura de Marca, Key Visuals & Print',
+    challenge: 'Empresas sin identidad visual coherente o con desperdicios en impresión por falta de control cromático.',
     solution:
-      'Diseñamos arquitectura de marca B2B/B2C, catálogos 3D, recorridos VR, motion graphics y estrategia de contenido en redes conectada a tu embudo de ventas.',
-    tags: ['Branding & 3D', 'Motion & Video', 'Social Media'],
+      'Creamos rebranding B2B/B2C, manuales de marca, ilustración digital y artes finales optimizados para offset, gran formato y plóter de corte.',
+    tags: ['Manual de Marca', 'Key Visuals', 'Offset & Plóter'],
+    quoteType: 'Diseño Gráfico / Branding / UI-UX',
+  },
+  {
+    shortTag: '06 • 3D & MOTION',
+    shortTitle: '3D, VR & Redes',
+    accent: 'crimson',
+    badge: 'Modelado 3D, VR, Motion & Growth',
+    img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1100&q=80',
+    thumb: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=200&q=70',
+    alt: 'Modelado 3D fotorrealista, recorridos VR, motion graphics y redes sociales',
+    impact: 'Catálogos 3D • Recorridos VR • Campañas Multicanal',
+    title: 'Modelado 3D, Recorridos VR, Motion & Redes',
+    challenge: 'Necesidad de presentar espacios o productos antes de fabricar y captar clientes con contenido audiovisual pro.',
+    solution:
+      'Desarrollamos renders 3D fotorrealistas, recorridos en realidad virtual (VR), motion graphics y campañas en redes conectadas a tu embudo de ventas.',
+    tags: ['Modelado 3D & VR', 'Motion Graphics', 'Meta Ads'],
     quoteType: 'Modelado 3D / Renders / Motion Graphics',
   },
 ];
@@ -396,7 +413,28 @@ export const FAQS = [
     tag: 'Marca & Redes',
     question: '¿Qué incluye el servicio de Diseño Gráfico, Branding y Redes Sociales?',
     answer:
-      'Trabajamos junto a nuestro especialista creativo en diseño de logotipos, manual de marca, prototipos UI/UX en Figma, piezas publicitarias, edición de reels y parrilla estratégica mensual para Instagram, LinkedIn o TikTok.',
+      'Trabajamos junto a Iván Arias en arquitectura de marca B2B/B2C, logotipos, manuales corporativos, prototipos UI/UX en Figma, ilustración digital, key visuals y parrilla estratégica mensual para Instagram, LinkedIn o TikTok.',
+  },
+  {
+    category: 'design',
+    tag: '3D & VR',
+    question: '¿Cómo funcionan los catálogos 3D y recorridos en Realidad Virtual (VR)?',
+    answer:
+      'Creamos renders 3D fotorrealistas de productos, montajes o espacios comerciales y recorridos interactivos en VR para que tus clientes o gerencia validen e inspeccionen proyectos antes de producir o construir.',
+  },
+  {
+    category: 'design',
+    tag: 'Motion & Video',
+    question: '¿Producen motion graphics, reels y video corporativo para campañas?',
+    answer:
+      'Sí. Dirigimos y animamos piezas en motion graphics, reels dinámicos, intros de marca y video corporativo optimizados para pauta digital (Meta Ads) y redes sociales.',
+  },
+  {
+    category: 'design',
+    tag: 'Impresión Pro',
+    question: '¿Entregan artes finales listos para impresión offset, gran formato y plóter?',
+    answer:
+      'Totalmente. Dominamos flujos de salida, montaje en sustratos rígidos, plóter de corte y control cromático para garantizar entregas físicas sin errores técnicos ni desperdicios.',
   },
   {
     category: 'payments',

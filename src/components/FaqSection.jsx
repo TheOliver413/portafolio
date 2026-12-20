@@ -3,10 +3,10 @@ import { ChevronDown, MessageCircle, HelpCircle } from 'lucide-react';
 import { FAQS, CONTACT_INFO } from '../data/portfolioData';
 
 const FAQ_FILTERS = [
-  { id: 'all', label: 'Todas (8)' },
-  { id: 'software', label: 'Software & Bots' },
-  { id: 'design', label: 'Diseño & Redes' },
-  { id: 'payments', label: 'Pagos & Soporte' },
+  { id: 'all', label: 'Todas (11)', crimson: false },
+  { id: 'software', label: 'Software & Bots', crimson: false },
+  { id: 'design', label: 'Diseño, 3D & Redes', crimson: true },
+  { id: 'payments', label: 'Pagos & Soporte', crimson: false },
 ];
 
 export default function FaqSection() {
@@ -31,7 +31,7 @@ export default function FaqSection() {
             Resolvemos tus <span className="theme-cyan">Dudas Clave</span>
           </h2>
           <p className="theme-text-secondary text-sm sm:text-base max-w-2xl mx-auto">
-            Haz clic en cualquier pregunta para ver los detalles sobre tiempos, propiedad del código, diseño y pagos.
+            Haz clic en cualquier pregunta para ver los detalles sobre software, diseño gráfico, 3D/VR, redes y pagos.
           </p>
         </div>
 
@@ -39,6 +39,13 @@ export default function FaqSection() {
         <div className="flex flex-wrap items-center justify-center gap-2 mb-8" role="tablist" aria-label="Categorías de preguntas">
           {FAQ_FILTERS.map((tab) => {
             const active = filter === tab.id;
+            const activeCls = tab.crimson
+              ? 'bg-crimson text-white border border-rose-400/50 shadow-glow-crimson'
+              : 'bg-electric text-white border border-cyan-400/40 shadow-glow-blue';
+            const inactiveCls = tab.crimson
+              ? 'theme-bg-secondary theme-text-secondary border theme-border hover:border-crimson/60 hover:text-crimson dark:hover:text-rose-400'
+              : 'theme-bg-secondary theme-text-secondary border theme-border hover:border-cyanNeon/50';
+
             return (
               <button
                 key={tab.id}
@@ -51,9 +58,7 @@ export default function FaqSection() {
                   if (first) setOpenQuestion(first.question);
                 }}
                 className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-colors ${
-                  active
-                    ? 'bg-electric text-white border border-cyan-400/40 shadow-glow-blue'
-                    : 'theme-bg-secondary theme-text-secondary border theme-border hover:border-cyanNeon/50'
+                  active ? activeCls : inactiveCls
                 }`}
               >
                 {tab.label}
@@ -66,12 +71,18 @@ export default function FaqSection() {
         <div className="space-y-3.5">
           {visibleFaqs.map((faq, idx) => {
             const isOpen = openQuestion === faq.question;
+            const isCreative = faq.category === 'design';
             const num = String(idx + 1).padStart(2, '0');
+
             return (
               <div
                 key={faq.question}
                 className={`cyber-card rounded-2xl overflow-hidden transition-all duration-300 ${
-                  isOpen ? 'border-cyanNeon/60 shadow-glow-cyan' : ''
+                  isOpen
+                    ? isCreative
+                      ? 'border-crimson/65 shadow-glow-crimson'
+                      : 'border-cyanNeon/60 shadow-glow-cyan'
+                    : ''
                 }`}
               >
                 <button
@@ -84,14 +95,22 @@ export default function FaqSection() {
                     <span
                       className={`w-8 h-8 rounded-xl font-mono font-bold text-xs flex items-center justify-center shrink-0 transition-colors ${
                         isOpen
-                          ? 'bg-electric text-white shadow-glow-blue'
+                          ? isCreative
+                            ? 'bg-crimson text-white shadow-glow-crimson'
+                            : 'bg-electric text-white shadow-glow-blue'
+                          : isCreative
+                          ? 'bg-crimson/15 text-crimson dark:text-rose-400'
                           : 'bg-electric/15 text-electric dark:text-cyanNeon'
                       }`}
                     >
                       {num}
                     </span>
                     <div className="min-w-0">
-                      <span className="inline-block font-mono text-[10px] uppercase tracking-widest theme-cyan mb-0.5">
+                      <span
+                        className={`inline-block font-mono text-[10px] uppercase tracking-widest mb-0.5 ${
+                          isCreative ? 'text-crimson dark:text-rose-400' : 'theme-cyan'
+                        }`}
+                      >
                         {faq.tag}
                       </span>
                       <span className="block font-display font-bold text-base sm:text-lg theme-text-primary leading-snug">
@@ -103,7 +122,9 @@ export default function FaqSection() {
                   <span
                     className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
                       isOpen
-                        ? 'bg-cyanNeon/15 border-cyanNeon/50 theme-cyan rotate-180'
+                        ? isCreative
+                          ? 'bg-crimson/15 border-crimson/50 text-crimson dark:text-rose-400 rotate-180'
+                          : 'bg-cyanNeon/15 border-cyanNeon/50 theme-cyan rotate-180'
                         : 'theme-bg-tertiary theme-border theme-text-muted'
                     }`}
                   >

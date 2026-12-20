@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { MessageCircle, Mail, Link2, Send, CheckCircle2, AlertTriangle, Loader2, X } from 'lucide-react';
+import { MessageCircle, Mail, Link2, Send, CheckCircle2, AlertTriangle, AlertCircle, Loader2, X } from 'lucide-react';
 import { CONTACT_INFO } from '../data/portfolioData';
 
 const ADDONS = [
@@ -22,6 +22,34 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
   const [sendingEmail, setSendingEmail] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [confirmModal, setConfirmModal] = useState(null);
+  const [errors, setErrors] = useState({});
+
+  const validateFields = () => {
+    const nextErrors = {};
+    if (!nombre.trim()) nextErrors.nombre = 'Ingresa tu nombre completo.';
+    if (!correo.trim()) {
+      nextErrors.correo = 'Ingresa tu correo electrónico.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim())) {
+      nextErrors.correo = 'Ingresa un correo electrónico válido.';
+    }
+    if (!descripcion.trim()) {
+      nextErrors.descripcion = 'Cuéntanos brevemente qué deseas construir.';
+    } else if (descripcion.trim().length < 10) {
+      nextErrors.descripcion = 'Agrega un poco más de detalle (mínimo 10 caracteres).';
+    }
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      const firstId = Object.keys(nextErrors)[0];
+      document.getElementById(firstId)?.focus();
+      setFeedback({
+        isError: true,
+        text: '⚠ Revisa los campos marcados en rojo antes de enviar tu solicitud.',
+      });
+      return false;
+    }
+    return true;
+  };
 
   useEffect(() => {
     if (feedback) {
@@ -58,6 +86,7 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
 
   const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
+    if (!validateFields()) return;
     const data = buildPayload();
     const message = [
       `*NUEVA SOLICITUD DE PROYECTO - TGB TECH STUDIO*`,
@@ -81,7 +110,7 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
   };
 
   const handleEmailSubmit = async () => {
-    if (formRef.current && !formRef.current.reportValidity()) return;
+    if (!validateFields()) return;
     if (honeypot) return;
 
     const cooldownMs = 60000;
@@ -330,7 +359,7 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
           </div>
 
           <div data-reveal="right" style={{ '--reveal-delay': '120ms' }} className="lg:col-span-7">
-            <form ref={formRef} onSubmit={handleWhatsAppSubmit} className="cyber-card rounded-3xl p-7 sm:p-10 space-y-6">
+            <form ref={formRef} noValidate onSubmit={handleWhatsAppSubmit} className="cyber-card rounded-3xl p-7 sm:p-10 space-y-6">
               <div className="flex items-center justify-between border-b theme-border pb-4">
                 <div>
                   <h3 className="font-display font-bold text-xl theme-text-primary">
@@ -363,12 +392,26 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
                     type="text"
                     id="nombre"
                     value={nombre}
-                    onChange={(e) => setNombre(e.target.value)}
+                    aria-invalid={Boolean(errors.nombre)}
+                    onChange={(e) => {
+                      setNombre(e.target.value);
+                      if (errors.nombre) setErrors((prev) => ({ ...prev, nombre: undefined }));
+                    }}
                     maxLength={100}
                     required
                     placeholder="Ej. Carlos Mendoza…"
-                    className="theme-input w-full px-4 py-3.5 rounded-xl text-sm focus-visible:outline-none focus-visible:border-cyanNeon focus-visible:ring-1 focus-visible:ring-cyanNeon transition-colors"
+                    className={`theme-input w-full px-4 py-3.5 rounded-xl text-sm focus-visible:outline-none transition-colors ${
+                      errors.nombre
+                        ? 'border-crimson ring-1 ring-crimson/40 bg-crimson/5'
+                        : 'focus-visible:border-cyanNeon focus-visible:ring-1 focus-visible:ring-cyanNeon'
+                    }`}
                   />
+                  {errors.nombre && (
+                    <p className="mt-1.5 flex items-center gap-1.5 text-xs font-mono text-crimson dark:text-rose-400">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.nombre}</span>
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -396,13 +439,27 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
                     type="email"
                     id="correo"
                     value={correo}
-                    onChange={(e) => setCorreo(e.target.value)}
+                    aria-invalid={Boolean(errors.correo)}
+                    onChange={(e) => {
+                      setCorreo(e.target.value);
+                      if (errors.correo) setErrors((prev) => ({ ...prev, correo: undefined }));
+                    }}
                     inputMode="email"
                     maxLength={150}
                     required
                     placeholder="nombre@empresa.com…"
-                    className="theme-input w-full px-4 py-3.5 rounded-xl text-sm focus-visible:outline-none focus-visible:border-cyanNeon focus-visible:ring-1 focus-visible:ring-cyanNeon transition-colors"
+                    className={`theme-input w-full px-4 py-3.5 rounded-xl text-sm focus-visible:outline-none transition-colors ${
+                      errors.correo
+                        ? 'border-crimson ring-1 ring-crimson/40 bg-crimson/5'
+                        : 'focus-visible:border-cyanNeon focus-visible:ring-1 focus-visible:ring-cyanNeon'
+                    }`}
                   />
+                  {errors.correo && (
+                    <p className="mt-1.5 flex items-center gap-1.5 text-xs font-mono text-crimson dark:text-rose-400">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.correo}</span>
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -508,13 +565,27 @@ export default function ContactSection({ selectedSolution, onSolutionChange }) {
                 <textarea
                   id="descripcion"
                   value={descripcion}
-                  onChange={(e) => setDescripcion(e.target.value)}
+                  aria-invalid={Boolean(errors.descripcion)}
+                  onChange={(e) => {
+                    setDescripcion(e.target.value);
+                    if (errors.descripcion) setErrors((prev) => ({ ...prev, descripcion: undefined }));
+                  }}
                   rows={4}
                   maxLength={2000}
                   required
                   placeholder="Describe qué deseas construir, qué problema quieres resolver o qué funcionalidades necesitas…"
-                  className="theme-input w-full px-4 py-3.5 rounded-xl text-sm focus-visible:outline-none focus-visible:border-cyanNeon focus-visible:ring-1 focus-visible:ring-cyanNeon transition-colors resize-none"
+                  className={`theme-input w-full px-4 py-3.5 rounded-xl text-sm focus-visible:outline-none transition-colors resize-none ${
+                    errors.descripcion
+                      ? 'border-crimson ring-1 ring-crimson/40 bg-crimson/5'
+                      : 'focus-visible:border-cyanNeon focus-visible:ring-1 focus-visible:ring-cyanNeon'
+                  }`}
                 />
+                {errors.descripcion && (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs font-mono text-crimson dark:text-rose-400">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.descripcion}</span>
+                  </p>
+                )}
               </div>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3.5">
